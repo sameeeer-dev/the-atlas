@@ -1,0 +1,25 @@
+
+{
+  "name": "THE ATLAS — Climate & ESG Intelligence",
+  "short_name": "THE ATLAS",
+  "description": "An independent climate and ESG intelligence platform.",
+  "start_url": "/the-atlas/",
+  "scope": "/the-atlas/",
+  "display": "standalone",
+  "background_color": "#F1E5C9",
+  "theme_color": "#F1E5C9",
+  "icons": [
+    {
+      "src": "/the-atlas/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/the-atlas/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

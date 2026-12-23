@@ -16,7 +16,25 @@ export const regulatoryStatuses = [
   'Withdrawn'
 ]
 
-const developments = []
+const developments = [
+  {
+    id: 'IND-DEV-001',
+    jurisdictionCode: 'IND',
+    title: 'SEBI clarifies sustainability reporting and value-chain disclosure requirements',
+    developmentType: 'Amendment',
+    regulatoryStatus: 'Final',
+    announcementDate: '2025-03-28',
+    summary:
+      'SEBI introduced measures concerning the framework for BRSR Core assessment or assurance, value-chain ESG disclosures and voluntary green-credit disclosures.',
+    source: {
+      title:
+        'Measures to facilitate ease of doing business with respect to framework for assurance or assessment, ESG disclosures for value chain, and introduction of voluntary disclosure on green credits',
+      issuer: 'Securities and Exchange Board of India',
+      url: 'https://www.sebi.gov.in/legal/circulars/mar-2025/measures-to-facilitate-ease-of-doing-business-with-respect-to-framework-for-assurance-or-assessment-esg-disclosures-for-value-chain-and-introduction-of-voluntary-disclosure-on-green-credits_93102.html'
+    },
+    evidenceStatus: 'Verified — official SEBI circular'
+  }
+]
 
 export function validateDevelopments(records) {
   const issues = []

@@ -1,26 +1,38 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
+
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #e8eee8;
-  background: #101713;
+  color: #263F35;
+  background: #F1E5C9;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   font-weight: 400;
   scroll-behavior: smooth;
 
-  --bg: #101713;
-  --surface: #151f19;
-  --surface-light: #1b2820;
-  --border: #2c3a30;
-  --text: #e8eee8;
-  --muted: #9aaa9e;
-  --soft: #718278;
-  --accent: #b8d5a4;
-  --gold: #c6ae78;
+  /* THE ATLAS — BRAND COLOURS */
+  --bg: #F1E5C9;
+  --surface: #F8F1E3;
+  --surface-light: #E8DCC2;
+  --border: #D6BD96;
+  --text: #263F35;
+  --muted: #526B50;
+  --soft: #789078;
+  --accent: #9F493B;
+  --gold: #D6BD96;
+
+  /* Supporting colours */
+  --mint: #A9C7B5;
+  --forest: #263F35;
+  --brick: #9F493B;
+  --sand: #D6BD96;
+  --sky: #B9D4D9;
+  --sage: #789078;
+  --olive: #526B50;
 }
+
 
 * {
   box-sizing: border-box;
@@ -50,19 +62,26 @@ a {
   background: rgba(16, 23, 19, 0.96);
 }
 
+
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex-shrink: 0;
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
   letter-spacing: 1px;
+  color: var(--text);
+  text-decoration: none;
 }
 
-.brand-icon {
-  color: var(--accent);
-  font-size: 34px;
+.brand-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #F1E5C9;
 }
 
 .brand small {
@@ -72,6 +91,7 @@ a {
   font: 9px 'DM Sans', sans-serif;
   letter-spacing: 1.8px;
 }
+
 
 nav {
   display: flex;
@@ -1056,4 +1076,2159 @@ footer {
   color: var(--soft);
   font-size: 9px;
   line-height: 1.5;
+}
+/* THE ATLAS — BOTTOM NAVIGATION REFINEMENT */
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-around;
+  align-items: center;
+
+  min-height: 68px;
+  padding: 10px 18px;
+
+  background: #111b15;
+  border-top: 1px solid rgba(214, 189, 150, 0.2);
+}
+
+.bottom-nav .nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  flex: 1;
+  min-width: 0;
+  padding: 8px 4px;
+
+  color: #a9b5a9;
+  text-decoration: none;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.bottom-nav .nav-link span {
+  font-size: 17px;
+}
+
+.bottom-nav .nav-link small {
+  font-size: 10px;
+}
+
+.bottom-nav .nav-link.active {
+  color: #d6bd96;
+}
+
+
+
+@media (max-width: 700px) {
+  .bottom-nav {
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+
+  .bottom-nav .nav-link {
+    flex: 0 0 90px;
+  }
+}
+
+/* =========================================
+   THE ATLAS — HEADER AND PAGE ALIGNMENT
+========================================= */
+
+/* TOP HEADER */
+
+.site-header {
+  min-height: 100px;
+  width: 100%;
+  padding: 16px 5.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: #101713;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.site-header .brand-logo {
+  width: 68px;
+  height: 68px;
+}
+
+.header-context {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+/* MAIN CONTENT */
+
+.dashboard {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 3.5% 40px;
+}
+
+/* HERO ALIGNMENT */
+
+.hero {
+  padding-top: 75px;
+}
+
+/* FOOTER */
+
+footer {
+  width: 100%;
+  margin-left: 0;
+  padding: 27px 6% 100px;
+}
+
+/* MOBILE HEADER */
+
+@media (max-width: 700px) {
+  .site-header {
+    padding: 14px 5%;
+    min-height: 82px;
+  }
+
+  .site-header .brand-logo {
+    width: 55px;
+    height: 55px;
+  }
+
+  .header-context {
+    display: none;
+  }
+
+  .dashboard {
+    margin: 0 auto;
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+}
+/* THE ATLAS — HERO REFINEMENT */
+
+.hero {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 90px 0 55px;
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.hero h1 {
+  font-size: clamp(44px, 5.4vw, 68px);
+  line-height: 1.14;
+  letter-spacing: -2px;
+  margin: 25px 0 28px;
+}
+
+.intro {
+  max-width: 650px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding-top: 65px;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 9vw, 54px);
+  }
+}
+/* PAGE WIDTH AND SCROLLBAR REFINEMENT */
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+#app {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+/* THE ATLAS — REFINED HEADER */
+
+.site-header {
+  min-height: 82px;
+  padding: 10px 5.5%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: #101713;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header .brand-logo {
+  width: 56px;
+  height: 56px;
+}
+
+.site-header .brand {
+  gap: 13px;
+}
+
+.header-context {
+  gap: 25px;
+}
+
+/* HERO SPACING */
+
+.hero {
+  padding-top: 65px;
+}
+
+/* THE ATLAS — HERO AND BUTTON REFINEMENT */
+
+.hero {
+  padding-top: 52px;
+  padding-bottom: 65px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 4.8vw, 62px);
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+  margin: 20px 0 22px;
+}
+
+.intro {
+  max-width: 650px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.actions a {
+  min-height: 44px;
+  padding: 13px 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+}
+
+.actions .primary {
+  background: var(--accent);
+  color: #172018;
+  border: 1px solid var(--accent);
+}
+
+.actions .secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid #526454;
+}
+
+.actions .secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero-note {
+  margin-top: 55px;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 8vw, 52px);
+  }
+
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .actions a {
+    width: 100%;
+  }
+}
+
+/* THE ATLAS — BRAND COLOUR REFINEMENT */
+
+.site-header {
+  background: #F1E5C9;
+  border-bottom: 1px solid #D6BD96;
+}
+
+.site-header .brand,
+.site-header .brand small {
+  color: #263F35;
+}
+
+.header-context {
+  color: #526B50;
+}
+
+.bottom-nav {
+  background: #263F35;
+  border-top: 1px solid #526B50;
+}
+
+.bottom-nav .nav-link {
+  color: #F1E5C9;
+}
+
+.bottom-nav .nav-link.active {
+  color: #D6BD96;
+}
+
+.bottom-nav .nav-link:hover {
+  color: #A9C7B5;
+}
+
+/* THE ATLAS — TEXT CONTRAST REFINEMENT */
+
+/* Main introductory text */
+.intro {
+  color: #526B50;
+}
+
+/* Secondary labels and descriptions */
+.hero-note {
+  color: #526B50;
+}
+
+.section-note,
+.section-description {
+  color: #526B50;
+}
+
+/* Eyebrows and small headings */
+.eyebrow {
+  color: #9F493B;
+}
+
+/* Footer text */
+footer {
+  color: #526B50;
+}
+
+/* General paragraph text */
+p {
+  color: #526B50;
+}
+
+/* Header text */
+.site-header .brand,
+.site-header .brand small {
+  color: #263F35;
+}
+
+.header-context {
+  color: #263F35;
+}
+
+/* Button text */
+.actions .primary {
+  color: #F1E5C9;
+}
+
+.actions .secondary {
+  color: #263F35;
+}
+
+/* =====================================
+   CO2 INDICATOR DOCUMENTATION
+===================================== */
+
+.indicator-provenance {
+  margin-top: 32px;
+  padding: 32px;
+  background: #F8F1E3;
+  border: 1px solid #D6BD96;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(38, 63, 53, 0.04);
+}
+
+.provenance-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid #D6BD96;
+}
+
+.provenance-heading .eyebrow {
+  margin: 0 0 12px;
+  color: #9F493B;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+}
+
+.provenance-heading h3 {
+  margin: 0;
+  color: #263F35;
+  font-size: clamp(21px, 2.2vw, 29px);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.provenance-status {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid #A9C7B5;
+  border-radius: 30px;
+  background: rgba(169, 199, 181, 0.2);
+  color: #263F35;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.provenance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  padding: 8px 0;
+}
+
+.provenance-grid article {
+  padding: 23px 0;
+  border-bottom: 1px solid rgba(214, 189, 150, 0.7);
+}
+
+.provenance-grid article:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+
+.provenance-grid article > span {
+  display: block;
+  margin-bottom: 11px;
+  color: #9F493B;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.provenance-grid article p {
+  margin: 0;
+  color: #526B50;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.provenance-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid #D6BD96;
+}
+
+.provenance-footer span {
+  color: #263F35;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+
+.provenance-footer a {
+  color: #9F493B;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.provenance-footer a:hover {
+  color: #263F35;
+  text-decoration: underline;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+  .indicator-provenance {
+    padding: 22px;
+    border-radius: 14px;
+  }
+
+  .provenance-heading {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .provenance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .provenance-grid article:nth-last-child(-n+2) {
+    border-bottom: 1px solid rgba(214, 189, 150, 0.7);
+  }
+
+  .provenance-grid article:last-child {
+    border-bottom: none;
+  }
+
+  .provenance-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+/* FRAMEWORK LABEL CONTRAST */
+
+#country-details .framework-label {
+  color: var(--forest);
+  font-weight: 700;
+}
+/* =========================================
+   THE ATLAS — TOP NAVIGATION
+========================================= */
+
+.site-header {
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: clamp(12px, 1.5vw, 25px);
+  width: auto;
+  margin-left: auto;
+}
+
+.top-nav .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.top-nav .nav-link span {
+  font-size: 14px;
+}
+
+.top-nav .nav-link small {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.top-nav .nav-link:hover,
+.top-nav .nav-link.active {
+  color: var(--accent);
+}
+
+/* Medium screens */
+@media (max-width: 1150px) {
+  .site-header {
+    flex-wrap: wrap;
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .top-nav {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-left: 0;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 650px) {
+  .site-header {
+    gap: 18px;
+  }
+
+  .top-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 5px 0 10px;
+    scrollbar-width: thin;
+  }
+
+  .top-nav .nav-link {
+    flex-shrink: 0;
+  }
+}
+/* TOP NAVIGATION — BUTTON REFINEMENT */
+
+.top-nav {
+  gap: 9px;
+}
+
+.top-nav .nav-link {
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: rgba(169, 199, 181, 0.16);
+  color: var(--forest);
+  transition: all 0.2s ease;
+}
+
+.top-nav .nav-link span {
+  font-size: 15px;
+}
+
+.top-nav .nav-link small {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.top-nav .nav-link:hover {
+  background: var(--mint);
+  border-color: var(--sage);
+  color: var(--forest);
+}
+
+.top-nav .nav-link.active {
+  background: var(--brick);
+  border-color: var(--brick);
+  color: var(--bg);
+}
+
+.top-nav .nav-link.active span,
+.top-nav .nav-link.active small {
+  color: var(--bg);
+}
+/* REGULATIONS — COMPACT HERO */
+
+.page-intro {
+  padding: 38px 0 22px;
+  margin-bottom: 0;
+}
+
+.page-intro .eyebrow {
+  margin-bottom: 12px;
+}
+
+.page-intro h1 {
+  max-width: 900px;
+  margin: 12px 0 14px;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+.page-intro .intro {
+  max-width: 780px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.atlas-section {
+  padding-top: 22px;
+}
+/* REGULATIONS — MAP PRESENTATION */
+
+.map-panel #world-map {
+  height: min(68vh, 680px);
+  min-height: 520px;
+}
+
+.map-panel {
+  border-radius: 8px;
+}
+
+@media (max-width: 650px) {
+  .page-intro {
+    padding-top: 28px;
+  }
+
+  .map-panel #world-map {
+    height: 55vh;
+    min-height: 380px;
+  }
+}
+/* REGULATIONS PAGE — WIDTH REFINEMENT */
+
+.page-intro {
+  width: 100%;
+  max-width: none;
+}
+
+.page-intro h1 {
+  max-width: 1000px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(40px, 4vw, 54px);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.page-intro .intro {
+  max-width: 850px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+}
+
+.atlas-section {
+  width: 100%;
+}
+
+.map-panel {
+  width: 100%;
+}
+.page-intro {
+  padding-bottom: 12px;
+}
+
+.atlas-section {
+  padding-top: 28px;
+}
+
+/* =========================================
+   THE ATLAS — SOLARPUNK OVERVIEW HERO
+========================================= */
+
+.overview-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 680px;
+  margin-top: 0;
+  padding: 110px 6% 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 78% 38%,
+      rgba(169, 199, 181, 0.20),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 90% 90%,
+      rgba(214, 154, 72, 0.17),
+      transparent 35%
+    ),
+    linear-gradient(
+      115deg,
+      #172F27 0%,
+      #263F35 55%,
+      #172F27 100%
+    );
+  color: #F1E5C9;
+}
+
+/* Atmospheric lighting */
+
+.overview-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 580px;
+  height: 580px;
+  right: -100px;
+  top: 30px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(214, 154, 72, 0.18),
+    rgba(169, 199, 181, 0.06) 45%,
+    transparent 70%
+  );
+  filter: blur(15px);
+}
+
+.overview-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(23, 47, 39, 0.15),
+      transparent 75%
+    );
+}
+
+/* Hero content */
+
+.overview-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+}
+
+.overview-hero .eyebrow {
+  color: #D6BD96;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+}
+
+.overview-hero h1 {
+  max-width: 850px;
+  margin: 27px 0;
+  color: #F8F1E3;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(48px, 6.2vw, 82px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -3px;
+}
+
+.overview-hero h1 span {
+  display: block;
+  color: #A9C7B5;
+}
+
+.overview-hero .intro {
+  max-width: 610px;
+  margin: 0;
+  color: #D6E0D6;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.overview-hero .actions {
+  margin-top: 32px;
+}
+
+.overview-hero .actions .primary {
+  background: #D69A48;
+  border-color: #D69A48;
+  color: #172F27;
+}
+
+.overview-hero .actions .primary:hover {
+  background: #E5B66F;
+  border-color: #E5B66F;
+}
+
+.overview-hero .actions .secondary {
+  color: #F1E5C9;
+  border-color: rgba(241, 229, 201, 0.45);
+}
+
+.overview-hero .actions .secondary:hover {
+  background: rgba(169, 199, 181, 0.12);
+  border-color: #A9C7B5;
+  color: #A9C7B5;
+}
+
+/* Hero footer */
+
+.overview-hero-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 28px;
+  border-top: 1px solid rgba(214, 189, 150, 0.3);
+}
+
+.overview-hero-footer span {
+  color: #A9C7B5;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+}
+
+/* Mobile hero */
+
+@media (max-width: 760px) {
+  .overview-hero {
+    min-height: 620px;
+    padding: 85px 6% 25px;
+  }
+
+  .overview-hero h1 {
+    font-size: clamp(43px, 9vw, 60px);
+    letter-spacing: -2px;
+  }
+
+  .overview-hero-footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* OVERVIEW HERO — VIEWPORT REFINEMENT */
+
+.overview-hero {
+  min-height: calc(100svh - 82px);
+  padding: 55px 6% 22px;
+}
+
+.overview-hero-content {
+  max-width: 1100px;
+}
+
+.overview-hero h1 {
+  max-width: 1100px;
+  font-size: clamp(44px, 5.2vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+  margin: 20px 0;
+}
+
+.overview-hero .intro {
+  max-width: 650px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.overview-hero .actions {
+  margin-top: 24px;
+}
+
+.overview-hero-footer {
+  margin-top: 35px;
+  padding-top: 18px;
+}
+
+@media (max-width: 760px) {
+  .overview-hero {
+    min-height: calc(100svh - 150px);
+    padding: 55px 6% 22px;
+  }
+
+  .overview-hero h1 {
+    font-size: clamp(40px, 8vw, 54px);
+    letter-spacing: -1.8px;
+  }
+}
+
+/* =========================================
+   THE ATLAS — PLANETARY OBSERVATORY
+========================================= */
+
+.planetary-section {
+  padding: 85px 0;
+}
+
+.planetary-section .section-heading {
+  margin-bottom: 30px;
+}
+
+.planetary-section .section-heading h2 {
+  color: var(--forest);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 500;
+  letter-spacing: -1.8px;
+}
+
+.planetary-stage {
+  min-height: 510px;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.8fr);
+  overflow: hidden;
+  border: 1px solid #526B50;
+  border-radius: 12px;
+  background: #172F27;
+}
+
+/* LEFT INFORMATION PANEL */
+
+.planetary-information {
+  position: relative;
+  z-index: 1;
+  padding: 45px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: #172F27;
+}
+
+.planetary-information .eyebrow {
+  color: #D69A48;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.planetary-information h3 {
+  margin: 22px 0 18px;
+  color: #F1E5C9;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(27px, 3vw, 39px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+.planetary-information > p:not(.eyebrow) {
+  max-width: 310px;
+  color: #A9C7B5;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* PLANETARY NAVIGATION */
+
+.planetary-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+.planetary-controls a {
+  padding: 13px 0;
+  border-top: 1px solid rgba(169, 199, 181, 0.2);
+  color: #F1E5C9;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.planetary-controls a:hover {
+  padding-left: 7px;
+  color: #D69A48;
+}
+
+/* EARTH DISPLAY */
+
+.planetary-globe-container {
+  position: relative;
+  min-width: 0;
+  min-height: 510px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 55% 48%,
+      rgba(169, 199, 181, 0.16),
+      transparent 48%
+    ),
+    linear-gradient(
+      135deg,
+      #263F35,
+      #172F27
+    );
+}
+
+.planetary-globe-container::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: rgba(185, 212, 217, 0.07);
+  filter: blur(65px);
+  pointer-events: none;
+}
+
+#planetary-globe {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 510px;
+}
+
+#planetary-globe canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.globe-caption {
+  position: absolute;
+  z-index: 2;
+  left: 24px;
+  bottom: 20px;
+  color: #A9C7B5;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  pointer-events: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .planetary-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .planetary-information {
+    padding: 32px;
+  }
+
+  .planetary-controls {
+    margin-top: 20px;
+  }
+
+  .planetary-globe-container,
+  #planetary-globe {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 550px) {
+  .planetary-section {
+    padding: 55px 0;
+  }
+
+  .planetary-information {
+    padding: 26px 22px;
+  }
+
+  .planetary-globe-container,
+  #planetary-globe {
+    min-height: 340px;
+  }
+}
+
+/* PLANETARY OBSERVATORY — VIEWPORT REFINEMENT */
+
+.planetary-section {
+  padding: 42px 0 50px;
+}
+
+.planetary-section .section-heading {
+  margin-bottom: 20px;
+}
+
+.planetary-section .section-heading h2 {
+  font-size: clamp(30px, 3.5vw, 40px);
+  margin: 8px 0;
+}
+
+.planetary-stage {
+  min-height: 420px;
+  grid-template-columns: minmax(240px, 0.65fr) minmax(0, 1.8fr);
+}
+
+.planetary-information {
+  padding: 30px 27px;
+}
+
+.planetary-information h3 {
+  font-size: clamp(25px, 2.5vw, 33px);
+  margin: 15px 0;
+}
+
+.planetary-information > p:not(.eyebrow) {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.planetary-controls {
+  padding-top: 18px;
+}
+
+.planetary-controls a {
+  padding: 10px 0;
+}
+
+.planetary-globe-container,
+#planetary-globe {
+  min-height: 420px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 850px) {
+  .planetary-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .planetary-information {
+    padding: 25px;
+  }
+
+  .planetary-controls {
+    margin-top: 15px;
+  }
+
+  .planetary-globe-container,
+  #planetary-globe {
+    min-height: 380px;
+  }
+}
+/* Latest Intelligence */
+
+#overview-developments {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.development-card {
+  padding: 28px 30px;
+  border: 1px solid rgba(82, 107, 80, 0.25);
+  border-left: 3px solid #D69A48;
+  background: rgba(248, 241, 227, 0.55);
+}
+
+.development-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.development-meta span {
+  padding: 6px 10px;
+  border: 1px solid rgba(82, 107, 80, 0.25);
+  color: #526B50;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.development-card h3 {
+  margin: 0 0 14px;
+  color: #263F35;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.development-card > p {
+  max-width: 850px;
+  color: #526B50;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.development-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(82, 107, 80, 0.2);
+  color: #789078;
+  font-size: 10px;
+}
+
+.development-card > a {
+  display: inline-block;
+  margin-top: 18px;
+  color: #9F493B;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.development-card > a:hover {
+  color: #D69A48;
+}
+
+@media (max-width: 600px) {
+  .development-card {
+    padding: 22px 18px;
+  }
+
+  .development-card h3 {
+    font-size: 18px;
+  }
+}
+
+/* =================================
+   EXPLORE THE SYSTEMS
+================================= */
+
+.systems-section {
+  padding-top: 75px;
+  padding-bottom: 85px;
+}
+
+.systems-section .section-heading {
+  margin-bottom: 38px;
+}
+
+.systems-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.system-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 290px;
+  padding: 28px 26px;
+  border: 1px solid rgba(82, 107, 80, 0.25);
+  background: rgba(248, 241, 227, 0.55);
+  color: #263F35;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.system-card:hover {
+  background: #F8F1E3;
+  border-color: #D69A48;
+  transform: translateY(-4px);
+}
+
+.system-number {
+  margin-bottom: 30px;
+  color: #9F493B;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.system-category {
+  margin-bottom: 13px;
+  color: #789078;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.system-card h3 {
+  margin: 0 0 12px;
+  color: #263F35;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.system-card p {
+  margin: 0;
+  color: #526B50;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.system-link {
+  margin-top: auto;
+  padding-top: 25px;
+  color: #9F493B;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.system-card:hover .system-link {
+  color: #D69A48;
+}
+
+@media (max-width: 900px) {
+  .systems-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .systems-section {
+    padding-top: 50px;
+    padding-bottom: 55px;
+  }
+
+  .systems-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .system-card {
+    min-height: 250px;
+    padding: 24px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .system-card {
+    transition: none;
+  }
+
+  .system-card:hover {
+    transform: none;
+  }
+}
+
+/* =================================
+   COMPANY INTELLIGENCE DIRECTORY
+================================= */
+
+.company-directory-section {
+  margin-top: 55px;
+}
+
+.company-directory-section .section-heading {
+  margin-bottom: 25px;
+}
+
+.company-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.company-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid rgba(82, 107, 80, 0.25);
+  border-top: 3px solid #D69A48;
+  background: rgba(248, 241, 227, 0.55);
+}
+
+.company-card-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 10px;
+}
+
+.company-sector,
+.company-id {
+  color: #789078;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.company-card h3 {
+  margin: 30px 0 8px;
+  color: #263F35;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.company-headquarters {
+  color: #789078;
+  font-size: 12px;
+}
+
+.company-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.company-details span {
+  padding: 7px 10px;
+  border: 1px solid rgba(82, 107, 80, 0.2);
+  color: #526B50;
+  font-size: 10px;
+}
+
+.company-evidence {
+  width: 100%;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(82, 107, 80, 0.2);
+  color: #526B50;
+  font-size: 10px;
+}
+
+.company-card > a {
+  margin-top: 20px;
+  color: #9F493B;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.company-card > a:hover {
+  color: #D69A48;
+}
+
+@media (max-width: 700px) {
+  .company-directory {
+    grid-template-columns: 1fr;
+  }
+
+  .company-card {
+    padding: 23px;
+  }
+}
+
+/* =================================
+   CORPORATE CLIMATE ASSESSMENT
+================================= */
+
+.company-profile-section {
+  margin-top: 55px;
+}
+
+.company-assessment {
+  padding: 35px;
+  border: 1px solid rgba(82, 107, 80, 0.25);
+  background: rgba(248, 241, 227, 0.55);
+}
+
+.company-assessment .section-heading {
+  margin-bottom: 28px;
+}
+
+.assessment-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.assessment-pillar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid rgba(82, 107, 80, 0.2);
+  background: #F8F1E3;
+}
+
+.assessment-pillar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.assessment-pillar-header h3 {
+  margin: 0;
+  color: #263F35;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.assessment-pillar-header > span {
+  flex-shrink: 0;
+  color: #9F493B;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.assessment-pillar-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.assessment-pillar-result strong {
+  color: #263F35;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.assessment-pillar-result > span {
+  padding: 5px 8px;
+  border: 1px solid rgba(82, 107, 80, 0.2);
+  color: #789078;
+  font-size: 9px;
+}
+
+.assessment-pillar > p {
+  margin: 16px 0 0;
+  color: #526B50;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.assessment-methodology {
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(82, 107, 80, 0.2);
+  color: #789078;
+  font-size: 10px;
+}
+
+@media (max-width: 700px) {
+  .company-assessment {
+    padding: 22px 16px;
+  }
+
+  .assessment-pillars {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   THE ATLAS — CLIMATE WORKSPACE REDESIGN
+========================================= */
+
+.climate-section {
+  border-top: 1px solid rgba(185, 212, 217, 0.18);
+  padding-top: 26px;
+  color: #F1EFE7;
+}
+
+/* COUNTRY SELECTOR */
+
+.climate-toolbar {
+  margin: 18px 0 20px;
+  padding: 19px 22px;
+  align-items: center;
+  background: #142333;
+  border: 1px solid rgba(185, 212, 217, 0.16);
+  border-radius: 5px;
+}
+
+.climate-toolbar label {
+  color: #91A99F;
+  font-size: 9px;
+  letter-spacing: 1.7px;
+}
+
+.climate-toolbar select {
+  min-width: 210px;
+  padding: 12px 15px;
+  background: #1B3040;
+  color: #F1EFE7;
+  border: 1px solid rgba(214, 189, 150, 0.35);
+  border-radius: 3px;
+  outline: none;
+}
+
+.climate-toolbar select:focus {
+  border-color: #D6BD96;
+}
+
+#climate-data-status {
+  color: #D6BD96;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+/* INDICATOR CARDS */
+
+.climate-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.climate-metric {
+  min-width: 0;
+  min-height: 150px;
+  padding: 20px;
+  justify-content: space-between;
+  gap: 13px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(31, 52, 66, 0.98),
+      rgba(18, 34, 48, 0.98)
+    );
+  border: 1px solid rgba(185, 212, 217, 0.15);
+  border-radius: 4px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.climate-metric:hover {
+  transform: translateY(-3px);
+  border-color: rgba(214, 189, 150, 0.5);
+}
+
+.climate-metric > span {
+  color: #9CB0B1;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.climate-metric strong {
+  color: #D6BD96;
+  font-size: clamp(25px, 2.5vw, 34px);
+  line-height: 1.1;
+}
+
+.climate-metric small {
+  color: #AAB9BA;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.climate-metric .data-status {
+  font-size: 9px;
+  letter-spacing: 1.1px;
+}
+
+.data-live {
+  color: #A9C7B5;
+}
+
+.data-cached {
+  color: #D6BD96;
+}
+
+#co2-retrieved,
+#renewable-retrieved {
+  color: #81999D;
+}
+
+/* HISTORICAL CHART PANELS */
+
+.climate-charts {
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.climate-chart-panel {
+  min-width: 0;
+  background: #142333;
+  border: 1px solid rgba(185, 212, 217, 0.16);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.climate-chart-panel .panel-heading {
+  padding: 17px 19px;
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid rgba(185, 212, 217, 0.14);
+  color: #D6BD96;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.climate-chart {
+  min-height: 270px;
+  padding: 18px;
+  background: transparent;
+  color: #AAB9BA;
+}
+
+.climate-chart svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+/* SVG CHART LABELS AND GRID */
+
+.climate-chart svg text {
+  fill: #91A5A8;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+}
+
+.climate-chart svg line {
+  stroke: rgba(185, 212, 217, 0.22);
+}
+
+.climate-chart svg circle {
+  stroke: #142333;
+  stroke-width: 2px;
+}
+
+.climate-source {
+  padding: 13px 17px;
+  background: rgba(255, 255, 255, 0.025);
+  border-top: 1px solid rgba(185, 212, 217, 0.14);
+  color: #91A5A8;
+  font-size: 10px;
+}
+
+/* INDICATOR DOCUMENTATION */
+
+.indicator-provenance {
+  margin-top: 22px;
+  padding: 30px;
+  background: #142333;
+  border: 1px solid rgba(185, 212, 217, 0.17);
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+.provenance-heading {
+  padding-bottom: 21px;
+  border-bottom: 1px solid rgba(185, 212, 217, 0.18);
+}
+
+.provenance-heading .eyebrow {
+  color: #D6BD96;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+.provenance-heading h3 {
+  color: #F1EFE7;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 500;
+}
+
+.provenance-status {
+  padding: 8px 12px;
+  background: rgba(169, 199, 181, 0.09);
+  border: 1px solid rgba(169, 199, 181, 0.3);
+  border-radius: 3px;
+  color: #A9C7B5;
+  font-size: 9px;
+}
+
+.provenance-grid {
+  gap: 0 35px;
+}
+
+.provenance-grid article {
+  padding: 21px 0;
+  border-bottom: 1px solid rgba(185, 212, 217, 0.14);
+}
+
+.provenance-grid article:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+
+.provenance-grid article > span {
+  color: #D6BD96;
+  font-size: 9px;
+  letter-spacing: 1.6px;
+}
+
+.provenance-grid article p {
+  color: #B2C0C0;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.provenance-footer {
+  border-top: 1px solid rgba(185, 212, 217, 0.18);
+}
+
+.provenance-footer span {
+  color: #A9C7B5;
+  font-size: 10px;
+}
+
+.provenance-footer a {
+  color: #D6BD96;
+  font-size: 10px;
+}
+
+.provenance-footer a:hover {
+  color: #F1EFE7;
+}
+
+/* RESPONSIVE CLIMATE WORKSPACE */
+
+@media (max-width: 1050px) {
+  .climate-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .climate-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .climate-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .climate-toolbar select {
+    width: 100%;
+  }
+
+  .indicator-provenance {
+    padding: 22px;
+  }
+
+  .provenance-heading {
+    flex-direction: column;
+  }
+
+  .provenance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .provenance-grid article:nth-last-child(-n+2) {
+    border-bottom: 1px solid rgba(185, 212, 217, 0.14);
+  }
+
+  .provenance-grid article:last-child {
+    border-bottom: none;
+  }
+
+  .provenance-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 440px) {
+  .climate-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .climate-metric {
+    min-height: 125px;
+  }
+}
+
+/* CLIMATE PAGE INTRODUCTION */
+
+.climate-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 35px;
+  padding: 65px 0 35px;
+  border-bottom: 1px solid rgba(185, 212, 217, 0.18);
+}
+
+.climate-page-heading > div:first-child {
+  max-width: 850px;
+}
+
+.climate-page-heading .eyebrow {
+  color: #D6BD96;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.climate-page-heading h1 {
+  max-width: 800px;
+  margin: 17px 0;
+  color: #F1EFE7;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+}
+
+.climate-page-heading > div:first-child > p:last-child {
+  max-width: 650px;
+  color: #AAB9BA;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.climate-heading-note {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 180px;
+  padding-bottom: 7px;
+  color: #91A5A8;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  text-align: right;
+}
+
+@media (max-width: 700px) {
+  .climate-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 42px 0 26px;
+  }
+
+  .climate-page-heading h1 {
+    font-size: clamp(34px, 9vw, 48px);
+    letter-spacing: -1.5px;
+  }
+
+  .climate-heading-note {
+    text-align: left;
+  }
+}
+
+/* CLIMATE PAGE ALIGNMENT CORRECTION */
+
+.climate-page-heading {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 58px clamp(24px, 5.5vw, 90px) 34px;
+  overflow: hidden;
+}
+
+.climate-page-heading > div:first-child {
+  min-width: 0;
+  width: 100%;
+}
+
+.climate-page-heading h1 {
+  max-width: 780px;
+  overflow-wrap: break-word;
+}
+
+.climate-page-heading > div:first-child > p:last-child {
+  max-width: 620px;
+}
+
+.climate-heading-note {
+  flex-shrink: 0;
+  max-width: 220px;
+}
+
+.climate-section {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 24px clamp(24px, 4vw, 65px) 60px;
+  overflow: hidden;
+}
+
+.climate-toolbar,
+.climate-metrics,
+.climate-charts,
+.indicator-provenance {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 700px) {
+  .climate-page-heading {
+    padding: 38px 22px 26px;
+  }
+
+  .climate-heading-note {
+    max-width: 100%;
+  }
+
+  .climate-section {
+    padding: 20px 18px 40px;
+  }
+}
+
+/* CLIMATE CHART REFINEMENT */
+
+.climate-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+}
+
+.climate-chart-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+}
+
+.climate-chart-panel .panel-heading {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.climate-chart {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 300px;
+  padding: 18px 16px;
+  overflow: hidden;
+}
+
+.climate-chart svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.climate-source {
+  margin-top: auto;
+  min-height: 42px;
+  line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+  .climate-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .climate-chart {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .climate-chart-panel .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .climate-chart {
+    padding: 12px 8px;
+  }
+}
+
+/* FINAL SVG RESPONSIVE SCALING */
+
+.climate-chart {
+  min-height: 0;
+  height: auto;
+  padding: 18px 16px;
+  overflow: visible;
+}
+
+.climate-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
 }

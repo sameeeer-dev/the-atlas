@@ -2,6 +2,14 @@
 import climateData from './climate.js';
 
 const WORLD_BANK_API = '/worldbank/v2';
+
+function buildClimateApiUrl(countryCode, indicatorCode) {
+  if (import.meta.env.DEV) {
+    return `${WORLD_BANK_API}/country/${countryCode}/indicator/${indicatorCode}?format=json&per_page=100`;
+  }
+
+  return `/api/worldbank/${countryCode}?indicator=${encodeURIComponent(indicatorCode)}`;
+}
 const CACHE_PREFIX = 'atlas_climate_';
 
 function saveClimateCache(key, observations) {
@@ -59,8 +67,8 @@ export async function fetchClimateIndicator(
 
   try {
     const response = await fetch(
-      `${WORLD_BANK_API}/country/${countryCode}/indicator/${indicator.code}?format=json&per_page=100`
-    );
+  buildClimateApiUrl(countryCode, indicator.code)
+);
 
     if (!response.ok) {
       throw new Error(`World Bank API error: ${response.status}`);
