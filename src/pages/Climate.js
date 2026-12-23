@@ -131,5 +131,98 @@ export function renderClimate() {
       </div>
 
     </section>
+    <!-- COMPARATIVE ANALYSIS -->
+
+    <section class="climate-comparison-section">
+
+      <div class="comparison-intro">
+        <div>
+          <p class="eyebrow">02 / COMPARATIVE CLIMATE INTELLIGENCE</p>
+          <h2>Climate outcomes, compared.</h2>
+          <p>
+            Explore how national emissions trajectories differ
+            across countries and over time.
+                    </p>
+        </div>
+
+        <span id="comparison-selected-period">
+  1970 — 2024
+</span>
+      </div>
+
+      <div class="comparison-explore">
+
+        <div class="comparison-explore-heading">
+          <div>
+            <p class="eyebrow">EXPLORE THE DATA</p>
+            <h3>Choose a historical period</h3>
+          </div>
+
+          <span id="comparison-selected-period">
+            1970 — 2024
+          </span>
+        </div>
+
+        <div class="comparison-period-controls">
+
+          <label>
+            FROM
+            <select id="comparison-start-year">
+              <option value="1970" selected>1970</option>
+              <option value="1980">1980</option>
+              <option value="1990">1990</option>
+              <option value="2000">2000</option>
+              <option value="2010">2010</option>
+              <option value="2020">2020</option>
+            </select>
+          </label>
+
+          <label>
+            TO
+            <select id="comparison-end-year">
+              <option value="2024" selected>2024</option>
+              <option value="2020">2020</option>
+              <option value="2010">2010</option>
+              <option value="2000">2000</option>
+              <option value="1990">1990</option>
+              <option value="1980">1980</option>
+            </select>
+          </label>
+
+          <button type="button" id="comparison-period-reset">
+            RESET PERIOD
+          </button>
+
+        </div>
+      </div>
+
+
+        <span class="comparison-period">1970 — 2024</span>
+      </div>
+
+      <div class="comparison-chart-panel">
+        <div class="panel-heading">
+          <span>CO₂ EMISSIONS PER CAPITA</span>
+          <span>10 JURISDICTIONS</span>
+        </div>
+
+        <div id="comparison-chart">
+          <p>Preparing comparative observations...</p>
+        </div>
+
+        <div id="comparison-legend" class="comparison-country-legend">
+        </div>
+      </div>
+
+      <div class="comparison-note">
+        <p class="eyebrow">READING THE EVIDENCE</p>
+        <p>
+          Values represent territorial CO₂ emissions per capita.
+          Missing observations are shown as gaps rather than
+          interpreted as zero.
+        </p>
+      </div>
+
+    </section>
   `;
 }

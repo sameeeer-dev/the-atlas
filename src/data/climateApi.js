@@ -54,8 +54,10 @@ function readClimateCache(key) {
 
 export async function fetchClimateIndicator(
   countryCode,
-  indicatorKey
+  indicatorKey,
+  options = {}
 ) {
+  const { includeMissing = false } = options;
   const country = climateData.countries[countryCode];
   const indicator = climateData.indicators[indicatorKey];
 
@@ -63,7 +65,7 @@ export async function fetchClimateIndicator(
     throw new Error('Country or climate indicator not found.');
   }
 
-  const cacheKey = `${countryCode}_${indicatorKey}`;
+ const cacheKey = `${countryCode}_${indicatorKey}${includeMissing ? '_with_missing' : ''}`;
 
   try {
     const response = await fetch(
@@ -80,10 +82,15 @@ export async function fetchClimateIndicator(
       throw new Error('Unexpected World Bank API response.');
     }
     const apiMetadata = result[0];
-    const validRecords = result[1].filter(item => item.value !== null);
-    const validObservationCount = validRecords.length;
+    const validObservationCount = result[1].filter(
+  item => item.value !== null
+).length;
 
-    const observations = validRecords
+const records = includeMissing
+  ? result[1]
+  : result[1].filter(item => item.value !== null);
+
+const observations = records
       .map(item => ({
         countryCode,
         countryName: country.identity.name,
@@ -161,4 +168,45 @@ export async function fetchCountryClimateData(countryCode) {
 // Backward compatibility with existing India-based functionality
 export async function fetchIndiaClimateData() {
   return fetchCountryClimateData('IND');
+}
+export async function fetchClimateComparisonData(
+  countryCodes,
+  indicatorKey = 'co2PerCapita'
+) {
+  if (!Array.isArray(countryCodes) || countryCodes.length === 0) {
+    throw new Error('At least one country must be selected.');
+  }
+
+  const uniqueCountryCodes = [...new Set(countryCodes)];
+
+  const results = await Promise.all(
+    uniqueCountryCodes.map(async countryCode => {
+      try {
+        const observations = await fetchClimateIndicator(
+          countryCode,
+          indicatorKey,
+          { includeMissing: true }
+        );
+
+        return {
+          countryCode,
+          success: true,
+          observations
+        };
+      } catch (error) {
+        return {
+          countryCode,
+          success: false,
+          error: error.message,
+          observations: []
+        };
+      }
+    })
+  );
+
+  return {
+    indicatorKey,
+    countries: results,
+    retrievedAt: new Date().toISOString()
+  };
 }

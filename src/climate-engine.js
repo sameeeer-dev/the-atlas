@@ -1,5 +1,6 @@
 import { fetchCountryClimateData } from './data/climateApi.js';
 import climateData from './data/climate.js';
+import { initialiseClimateComparison } from './climate-comparison-engine.js';
 export async function initialiseClimateWorkspace() {
   const status = document.getElementById('climate-data-status');
   const countrySelector = document.getElementById('climate-country');
@@ -134,8 +135,10 @@ export async function initialiseClimateWorkspace() {
   });
 
   // India remains the default jurisdiction
-  countrySelector.value = 'IND';
+   countrySelector.value = 'IND';
   await loadCountry('IND');
+
+  await initialiseClimateComparison();
 }
 
 

@@ -13,6 +13,7 @@ import { renderMethodology } from './pages/Methodology.js';
 import { initialiseRegulatoryMap } from './regulatory-engine.js';
 import { createPlanetaryGlobe } from './components/PlanetaryGlobe.js';
 
+
 const pages = {
   '/the-atlas/': {
   id: 'overview',
@@ -31,6 +32,7 @@ const pages = {
   render: renderClimate,
   onEnter: initialiseClimateWorkspace
 },
+
   '/the-atlas/regulations': {
   id: 'regulations',
   render: renderRegulations,
