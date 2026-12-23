@@ -2,7 +2,7 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/the-atlas/',
+  base: '/',
 
   server: {
     proxy: {
