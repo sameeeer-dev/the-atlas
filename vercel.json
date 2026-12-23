@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/the-atlas/:path*",
       "destination": "/index.html"
     }
   ]
