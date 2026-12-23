@@ -24,7 +24,7 @@ export function renderLayout(content, activePage = 'overview') {
 
       <a class="brand" href="/the-atlas/">
         <img class="brand-logo"
-             src="/the-atlas/brand/the-atlas-emblem.png"
+            src="/brand/the-atlas-emblem.png"
              alt="THE ATLAS emblem"/>
         <span>
           THE ATLAS
